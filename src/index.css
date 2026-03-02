@@ -1,0 +1,508 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    background: #0a0600;
+    color: #e0e0ff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+    width: 3px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050510;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #FF8C00, #00f0ff);
+    border-radius: 2px;
+}
+
+::selection {
+    background: rgba(255, 140, 0, 0.3);
+    color: #fff;
+}
+
+/* ═══════════ THREE.JS CANVAS ═══════════ */
+.canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* ═══════════ SCROLL CONTAINER ═══════════ */
+.scroll-container {
+    position: relative;
+    z-index: 10;
+    height: 700vh;
+    pointer-events: none;
+}
+
+.scroll-container>* {
+    pointer-events: auto;
+}
+
+/* ═══════════ OVERLAY SECTIONS ═══════════ */
+.overlay-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.overlay-content {
+    max-width: 800px;
+    text-align: center;
+}
+
+/* ═══════════ CINEMATIC TEXT ═══════════ */
+.cinematic-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+}
+
+.cinematic-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+/* ═══════════ GRADIENT TEXT ═══════════ */
+.gradient-text-warm {
+    background: linear-gradient(135deg, #FF8C00, #FFD699, #FF6A00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-text-neon {
+    background: linear-gradient(135deg, #00f0ff, #8b5cf6, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-text-journey {
+    background: linear-gradient(90deg, #FF8C00, #FFD699, #FFFFFF, #00f0ff, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ═══════════ GLOW EFFECTS ═══════════ */
+.glow-warm {
+    text-shadow: 0 0 20px rgba(255, 140, 0, 0.6),
+        0 0 40px rgba(255, 140, 0, 0.3),
+        0 0 80px rgba(255, 140, 0, 0.15);
+}
+
+.glow-neon {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5),
+        0 0 20px rgba(0, 240, 255, 0.3),
+        0 0 40px rgba(139, 92, 246, 0.2);
+}
+
+/* ═══════════ GLASS CARD ═══════════ */
+.glass-card {
+    background: rgba(13, 13, 43, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+/* ═══════════ LOADING SCREEN ═══════════ */
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #0a0600;
+}
+
+.loading-bar-track {
+    width: 200px;
+    height: 2px;
+    background: rgba(255, 140, 0, 0.15);
+    border-radius: 1px;
+    overflow: hidden;
+    margin-top: 2rem;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FF8C00, #FFD699);
+    border-radius: 1px;
+    animation: loadProgress 3.5s ease-in-out forwards;
+}
+
+@keyframes loadProgress {
+    0% {
+        width: 0%;
+    }
+
+    30% {
+        width: 40%;
+    }
+
+    60% {
+        width: 70%;
+    }
+
+    90% {
+        width: 95%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+/* ═══════════ SCROLL INDICATOR ═══════════ */
+.scroll-indicator {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeInUp 2s ease-out 4s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+.scroll-arrow {
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* ═══════════ SKILL TAGS ═══════════ */
+.skill-tag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+    border-color: rgba(0, 240, 255, 0.4);
+    background: rgba(0, 240, 255, 0.05);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+/* ═══════════ END SCREEN ═══════════ */
+.end-screen {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* ═══════════ PROFILE IMAGE ═══════════ */
+.profile-image-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-image-glow {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+            #FF8C00, #00f0ff, #8b5cf6, #ff00ff, #FF8C00);
+    animation: profileGlowSpin 4s linear infinite;
+    filter: blur(8px);
+    opacity: 0.7;
+}
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+}
+
+@keyframes profileGlowSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ═══════════ SOCIAL LINKS ═══════════ */
+.social-link {
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* ═══════════ VIGNETTE OVERLAY ═══════════ */
+.vignette-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center,
+            transparent 40%,
+            rgba(0, 0, 0, var(--vignette-intensity, 0.3)) 100%);
+    transition: background 0.8s ease;
+}
+
+/* ═══════════ CINEMATIC LETTERBOX BARS ═══════════ */
+.letterbox-bars {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.letterbox-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    background: #000;
+    transition: height 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.letterbox-bar--top {
+    top: 0;
+}
+
+.letterbox-bar--bottom {
+    bottom: 0;
+}
+
+.letterbox-active .letterbox-bar {
+    height: 6vh;
+}
+
+/* ═══════════ CHROMATIC ABERRATION ═══════════ */
+.chromatic-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 14;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: screen;
+    transition: opacity 0.15s ease;
+}
+
+.chromatic-overlay::before,
+.chromatic-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.chromatic-overlay::before {
+    background: linear-gradient(90deg,
+            rgba(255, 0, 0, 0.06) 0%,
+            transparent 30%,
+            transparent 70%,
+            rgba(0, 0, 255, 0.06) 100%);
+}
+
+.chromatic-overlay::after {
+    background: linear-gradient(0deg,
+            rgba(0, 255, 0, 0.04) 0%,
+            transparent 20%,
+            transparent 80%,
+            rgba(255, 0, 255, 0.04) 100%);
+}
+
+/* ═══════════ GLITCH TEXT ANIMATION ═══════════ */
+.glitch-text {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+}
+
+.glitch-text.glitch-active::before {
+    animation: glitchTop 0.4s ease-out forwards;
+    color: #00f0ff;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+}
+
+.glitch-text.glitch-active::after {
+    animation: glitchBottom 0.4s ease-out 0.05s forwards;
+    color: #8b5cf6;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+}
+
+@keyframes glitchTop {
+    0% {
+        opacity: 0.8;
+        transform: translateX(-4px);
+    }
+
+    20% {
+        opacity: 0.6;
+        transform: translateX(3px) skewX(-2deg);
+    }
+
+    40% {
+        opacity: 0.4;
+        transform: translateX(-2px);
+    }
+
+    60% {
+        opacity: 0.2;
+        transform: translateX(1px) skewX(1deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(0);
+    }
+}
+
+@keyframes glitchBottom {
+    0% {
+        opacity: 0.8;
+        transform: translateX(3px);
+    }
+
+    25% {
+        opacity: 0.5;
+        transform: translateX(-3px) skewX(3deg);
+    }
+
+    50% {
+        opacity: 0.3;
+        transform: translateX(2px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(0);
+    }
+}
+
+/* ═══════════ COUNTER ANIMATION ═══════════ */
+.counter-number {
+    display: inline-block;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.counter-number.counter-active {
+    animation: counterPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes counterPop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width: 768px) {
+    .cinematic-title {
+        font-size: 2rem;
+    }
+
+    .overlay-section {
+        padding: 1rem;
+    }
+
+    .letterbox-active .letterbox-bar {
+        height: 4vh;
+    }
+}
